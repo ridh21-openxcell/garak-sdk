@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  garak:
+    build: .
+    container_name: garak_service
+    ports:
+      - "8002:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./tmp/garak_reports:/tmp/garak_reports
