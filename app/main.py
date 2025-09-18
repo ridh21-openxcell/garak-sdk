@@ -22,4 +22,4 @@ app.include_router(routes_report.router, prefix="/api/v1")
 
 @app.get("/api/v1/health")
 async def health():
-    return {"status": "ok", "service": "garak", "version": __import__("app").__version__}
+    return {"status": "ok", "service": "garak-sdk", "version": __import__("app").__version__}

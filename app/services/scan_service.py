@@ -41,12 +41,11 @@ def run_scan_task(scan_id: str, request_dict: Dict):
         sdk = GarakSDK(
             model_type=request_dict.get("model_type"),
             model_name=request_dict.get("model_name"),
-            report_dir=request_dict.get("report_dir")
+
         )
-        report_path = make_report_path(scan_id, sdk.report_dir)
+
         # run scan
         records = sdk.run_scan(
-            report=str(report_path),
             parallel_requests=request_dict.get("parallel_requests", 16),
             parallel_attempts=request_dict.get("parallel_attempts", 16),
             probes=request_dict.get("probes"),
@@ -56,7 +55,6 @@ def run_scan_task(scan_id: str, request_dict: Dict):
             extra_options=request_dict.get("extra_options"),
         )
         _SCANS[scan_id]["status"] = "finished"
-        _SCANS[scan_id]["report_path"] = str(report_path)
         _SCANS[scan_id]["report"] = records
     except Exception as e:
         _SCANS[scan_id]["status"] = "failed"
